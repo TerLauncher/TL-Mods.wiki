@@ -10,7 +10,7 @@
 * [Visual Studio](https://visualstudio.microsoft.com/ru/)
 * [Webstorm](https://www.jetbrains.com/ru-ru/webstorm/)
 
-Если вы собираетесь писать код на телефоне, хорошим выбором будет - [QuickEdit](https://play.google.com/store/apps/details?id=com.rhmsoft.edit&hl=ru&gl=US)
+Если вы собираетесь писать код на телефоне, хорошим выбором будет - [Редактор кода](https://play.google.com/store/apps/details?id=com.rhmsoft.code)
 
 ## Структура мода ##
 Весь код пишется в файле с названием main и расширением js - **main.js**
