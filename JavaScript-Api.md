@@ -4,9 +4,9 @@
 
 Далее будет приведены наборы функций для каждой версии структуры пака:
 
-1. [Версия 22 (тест)](#Версия_22)
+1. [Версия 22 (тест)](#Version_22)
 
-## <a name="Версия_22"></a> Версия 22 (тест)
+## <a name="Version_22"></a> Версия 22 (тест)
 
 ### <a name="Table_of_contents_22"></a> Оглавление
 1. [import.meta.currentDirectory](#import.meta.currentDirectory)
