@@ -4,11 +4,11 @@
 
 Далее будет приведены наборы функций для каждой версии структуры пака:
 
-1. [Версия 22 (тест)](#Version_22)
+1. [Версия 22 (тест)](#Версия_22)
 
-## <a name="Version_22"></a>Версия 22 (тест)
+## <a name="Версия_22"></a> Версия 22 (тест)
 
-### Оглавление
+### <a name="Table_of_contents_22"></a> Оглавление
 1. [import.meta.currentDirectory](#import.meta.currentDirectory)
 2. [NativeClass](#NativeClass)
 3. [tl.info.terrariaVersionName](#tl.info.terrariaVersionName)
@@ -52,6 +52,8 @@ export function callScript() {
 
 **Содержимое лога:** "inner"
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="NativeClass"></a>
@@ -62,6 +64,8 @@ NativeClass
 **Описание:** TBD
 
 **Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -80,6 +84,8 @@ tl.log(tl.info.terrariaVersionName)
 ```
 
 **Содержимое лога:** "1.4.0.5.2.1"
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -100,6 +106,8 @@ tl.log(tl.info.terrariaVersionCode)
 
 **Содержимое лога:** 300543
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="tl.mod.name"></a>
@@ -110,6 +118,8 @@ tl.mod.name String
 **Описание:** TBD
 
 **Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -122,6 +132,8 @@ tl.mod.path String
 
 **Пример:** TBD
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="tl.mod.uuid"></a>
@@ -132,6 +144,8 @@ tl.mod.uuid String
 **Описание:** TBD
 
 **Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -144,6 +158,8 @@ tl.mod.packUuid String
 
 **Пример:** TBD
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="tl.mod.packStructureVersion"></a>
@@ -154,6 +170,8 @@ tl.mod.packStructureVersion Integer
 **Описание:** TBD
 
 **Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -166,6 +184,8 @@ tl.translation.add(String languageCode, String jsonContents)
 
 **Пример:** TBD
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="tl.file.exists"></a>
@@ -176,6 +196,8 @@ tl.file.exists(String filePath) -> Boolean
 **Описание:** TBD
 
 **Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -188,6 +210,8 @@ tl.file.read(String filePath) -> String
 
 **Пример:** TBD
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="tl.item.registerNew"></a>
@@ -199,6 +223,8 @@ tl.item.registerNew(String itemName) -> Integer
 
 **Пример:** TBD
 
+**[⬆ Оглавление](#Table_of_contents_22)**
+
 ---
 
 <a name="tl.texture.load"></a>
@@ -209,6 +235,8 @@ tl.texture.load(String filePath) -> NativeObject (Xna Texture2D)
 **Описание:** TBD
 
 **Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
 
 ---
 
@@ -227,3 +255,5 @@ tl.log("Привет мир!")
 ```
 
 **Содержимое лога:** "Привет мир!"
+
+**[⬆ Оглавление](#Table_of_contents_22)**
