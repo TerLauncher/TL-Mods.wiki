@@ -1,0 +1,229 @@
+Как уже наверное стало понятно, моды пишутся на JavaScript. По умолчанию JavaScript не предоставляет ни методов для работы с Terraria, ни методов для работы с модами. Но все эти методы нужны, иначе толку от JavaScript никакого. В связи с этим TL предоставляет API (набор функций), который позволяет работать с игрой и модами.
+
+Набор доступных функций зависит от версии структуры пака (её можно увидеть и изменить в TL Packer или вручную в поле `packStructureVersion` в `Settings.json` пака). Мы стараемся делать так, чтобы новые версии TL поддерживали работу со всеми версиями структур, чтобы не нужно было переписывать моды после того, как мы изменили часть функций. В идеале, стоит создавать моды под последнюю версию структуры пака на момент создания мода, чтобы получить доступ к наибольшему количеству функций.
+
+Далее будет приведены наборы функций для каждой версии структуры пака:
+
+1. [Версия 22 (тест)](#Version_22)
+
+## <a name="Version_22"></a>Версия 22 (тест):
+
+### Оглавление:
+1. [import.meta.currentDirectory](#import.meta.currentDirectory)
+2. [NativeClass](#NativeClass)
+3. [tl.info.terrariaVersionName](#tl.info.terrariaVersionName)
+4. [tl.info.terrariaVersionCode](#tl.info.terrariaVersionCode)
+5. [tl.mod.name](#tl.mod.name)
+6. [tl.mod.path](#tl.mod.path)
+7. [tl.mod.uuid](#tl.mod.uuid)
+8. [tl.mod.packUuid](#tl.mod.packUuid)
+9. [tl.mod.packStructureVersion](#tl.mod.packStructureVersion)
+10. [tl.translation.add](#tl.translation.add)
+11. [tl.file.exists](#tl.file.exists)
+12. [tl.file.read](#tl.file.read)
+13. [tl.item.registerNew](#tl.item.registerNew)
+14. [tl.texture.load](#tl.texture.load)
+15. [tl.log](#tl.log)
+
+---
+
+<a name="import.meta.currentDirectory"></a>
+```javascript
+import.meta.currentDirectory String
+```
+
+**Описание:** возвращает путь к папке текущего скрипта.
+
+**Пример:**
+
+`main.js`:
+```javascript
+import { callScript } from 'inner/script.js'
+
+callScript();
+```
+
+`inner/script.js`:
+```javascript
+export function callScript() {
+    tl.log(import.meta.currentDirectory)
+}
+```
+
+**Содержимое лога:** "inner"
+
+---
+
+<a name="NativeClass"></a>
+```javascript
+NativeClass
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.info.terrariaVersionName"></a>
+```javascript
+tl.info.terrariaVersionName String
+```
+
+**Описание:** возвращает строковую версию террарии
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.info.terrariaVersionName)
+```
+
+**Содержимое лога:** "1.4.0.5.2.1"
+
+---
+
+<a name="tl.info.terrariaVersionCode"></a>
+```javascript
+tl.info.terrariaVersionCode Integer
+```
+
+**Описание:** возвращает целочисленную версию террарии
+
+**Пример:**
+
+
+`main.js`:
+```javascript
+tl.log(tl.info.terrariaVersionCode)
+```
+
+**Содержимое лога:** 300543
+
+---
+
+<a name="tl.mod.name"></a>
+```javascript
+tl.mod.name String
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.mod.path"></a>
+```javascript
+tl.mod.path String
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.mod.uuid"></a>
+```javascript
+tl.mod.uuid String
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.mod.packUuid"></a>
+```javascript
+tl.mod.packUuid String
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.mod.packStructureVersion"></a>
+```javascript
+tl.mod.packStructureVersion Integer
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.translation.add"></a>
+```javascript
+tl.translation.add(String languageCode, String jsonContents)
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.file.exists"></a>
+```javascript
+tl.file.exists(String filePath) -> Boolean
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.file.read"></a>
+```javascript
+tl.file.read(String filePath) -> String
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.item.registerNew"></a>
+```javascript
+tl.item.registerNew(String itemName) -> Integer
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.texture.load"></a>
+```javascript
+tl.texture.load(String filePath) -> NativeObject (Xna Texture2D)
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+---
+
+<a name="tl.log"></a>
+```javascript
+tl.log(String message)
+```
+
+**Описание:** выводит переданный текст в лог
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log("Привет мир!")
+```
+
+**Содержимое лога:** "Привет мир!"
