@@ -8,7 +8,7 @@
 
 ## <a name="Version_22"></a>Версия 22 (тест):
 
-### Оглавление:
+#### Оглавление:
 1. [import.meta.currentDirectory](#import.meta.currentDirectory)
 2. [NativeClass](#NativeClass)
 3. [tl.info.terrariaVersionName](#tl.info.terrariaVersionName)
