@@ -23,7 +23,10 @@
 12. [tl.file.read](#tl.file.read)
 13. [tl.item.registerNew](#tl.item.registerNew)
 14. [tl.texture.load](#tl.texture.load)
-15. [tl.log](#tl.log)
+15. [tl.cheatMenu.getItemCategories](#tl.cheatMenu.getItemCategories)
+16. [tl.cheatMenu.addItemCategory](#tl.cheatMenu.addItemCategory)
+17. [tl.cheatMenu.addItemToCategory](#tl.cheatMenu.addItemToCategory)
+18. [tl.log](#tl.log)
 
 ---
 
@@ -240,12 +243,77 @@ tl.texture.load(String filePath) -> NativeObject (Xna Texture2D)
 
 ---
 
-<a name="tl.log"></a>
+<a name="tl.cheatMenu.getItemCategories"></a>
 ```javascript
-tl.log(String message)
+tl.cheatMenu.getItemCategories() -> String[]
 ```
 
-**Описание:** выводит переданный текст в лог
+**Описание:** возвращает текущий список категорий предметов в чит меню
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.getItemCategories())
+```
+
+**Содержимое лога:** "all,tile,wall,pick,axe,hammer,armor,melee,summon,magic,ranged,thrown,accessory,wings,shield,mount,expert,potion,fishingPole,questItem,helmet,breastplate,boots,painting,mod,redirected,redirectedAnimated"
+
+**[⬆ Оглавление](#Table_of_contents_22)**
+
+---
+
+<a name="tl.cheatMenu.addItemCategory"></a>
+```javascript
+tl.cheatMenu.addItemCategory(String categoryName, String iconPath) -> String
+```
+
+**Описание:** добавляет в список категорий предметов в чит меню новую категорию и возвращает её имя ("\<mod id>: \<category name>") в списке категорий
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.addItemCategory("animated category", "textures/animated.gif"));
+tl.log(tl.cheatMenu.addItemCategory("static category", "textures/static.webp"));
+```
+
+**Содержимое лога:**
+```
+00000000-0000-0001-0000-000000000001: animated category
+00000000-0000-0001-0000-000000000001: static category
+```
+
+**[⬆ Оглавление](#Table_of_contents_22)**
+
+---
+
+<a name="tl.cheatMenu.addItemToCategory"></a>
+```javascript
+tl.cheatMenu.addItemToCategory(String categoryName, int id) -> Boolean
+```
+
+**Описание:** добавляет предмет  в заданную категорию предметов в чит меню и возвращает, успешно ли добавление (неуспешно, если категория с заданным именем не найдена)
+
+**Пример:**
+
+`main.js`:
+```javascript
+let categoryName = tl.cheatMenu.addItemCategory("static category", "textures/static.webp");
+tl.cheatMenu.addItemToCategory(categoryName, 10);
+tl.cheatMenu.addItemToCategory(categoryName, 201);
+```
+
+**[⬆ Оглавление](#Table_of_contents_22)**
+
+---
+
+<a name="tl.log"></a>
+```javascript
+tl.log(Object data)
+```
+
+**Описание:** выводит переданный объект в лог
 
 **Пример:**
 
