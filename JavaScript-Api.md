@@ -23,10 +23,11 @@
 12. [tl.file.read](#tl.file.read)
 13. [tl.item.registerNew](#tl.item.registerNew)
 14. [tl.texture.load](#tl.texture.load)
-15. [tl.cheatMenu.getItemCategories](#tl.cheatMenu.getItemCategories)
-16. [tl.cheatMenu.addItemCategory](#tl.cheatMenu.addItemCategory)
-17. [tl.cheatMenu.addItemToCategory](#tl.cheatMenu.addItemToCategory)
-18. [tl.log](#tl.log)
+15. [tl.texture.loadAnimation](#tl.texture.loadAnimation)
+16. [tl.cheatMenu.getItemCategories](#tl.cheatMenu.getItemCategories)
+17. [tl.cheatMenu.addItemCategory](#tl.cheatMenu.addItemCategory)
+18. [tl.cheatMenu.addItemToCategory](#tl.cheatMenu.addItemToCategory)
+19. [tl.log](#tl.log)
 
 ---
 
@@ -233,6 +234,19 @@ tl.item.registerNew(String itemName) -> Integer
 <a name="tl.texture.load"></a>
 ```javascript
 tl.texture.load(String filePath) -> NativeObject (Xna Texture2D)
+```
+
+**Описание:** TBD
+
+**Пример:** TBD
+
+**[⬆ Оглавление](#Table_of_contents_22)**
+
+---
+
+<a name="tl.texture.loadAnimation"></a>
+```javascript
+tl.texture.loadAnimation(String filePath, Integer horizontalFramesCount, Integer millisPerFrame) -> NativeObject (Xna Texture2D)
 ```
 
 **Описание:** TBD
