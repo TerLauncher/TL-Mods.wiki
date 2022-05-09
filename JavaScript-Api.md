@@ -148,7 +148,7 @@ tl.mod.uuid String
 **Описание:** Возвращает `id` мода - поле `id` внутри файла `<mod_dir>.json`
 
 **Пример:** 
-`<mod_dir.json>`:
+`<mod_dir>.json`:
 ```json
 {
     "id": "ae7d54e7-c8db-4d66-bb50-713c76b76d59"
