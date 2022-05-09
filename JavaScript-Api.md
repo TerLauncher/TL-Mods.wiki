@@ -145,9 +145,21 @@ tl.mod.path String
 tl.mod.uuid String
 ```
 
-**Описание:** TBD
+**Описание:** Возвращает `id` мода - поле `id` внутри файла `<mod_dir>.json`
 
-**Пример:** TBD
+**Пример:** 
+`<mod_dir.json>`:
+```json
+{
+    "id": "ae7d54e7-c8db-4d66-bb50-713c76b76d59"
+}
+```
+
+```javascript
+tl.log(tl.mod.uuid)
+```
+
+**Содержимое лога:** "ae7d54e7-c8db-4d66-bb50-713c76b76d59"
 
 **[⬆ Оглавление](#Table_of_contents_22)**
 
