@@ -170,9 +170,23 @@ tl.log(tl.mod.uuid)
 tl.mod.packUuid String
 ```
 
-**Описание:** TBD
+**Описание:** Возвращает `id` пака с модом - поле `guid` внутри файла `Settings.json`
 
-**Пример:** TBD
+**Пример:**
+`Settings.json`:
+```json
+{
+    "packStructureVersion": 17,
+    "title": "Bosses stop spawn mobs",
+    "guid": "7634960c-2c5a-4509-b586-c26a35fa5546"
+}
+```
+
+```javascript
+tl.log(tl.mod.packUuid)
+```
+
+**Содержимое лога:** "7634960c-2c5a-4509-b586-c26a35fa5546"
 
 **[⬆ Оглавление](#Table_of_contents_22)**
 
