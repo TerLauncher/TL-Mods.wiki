@@ -197,9 +197,23 @@ tl.log(tl.mod.packUuid)
 tl.mod.packStructureVersion Integer
 ```
 
-**Описание:** TBD
+**Описание:** Возвращает версию структуры пака с модом - поле `packStructureVersion` внутри файла `Settings.json`
 
-**Пример:** TBD
+**Пример:**
+`Settings.json`:
+```json
+{
+    "packStructureVersion": 17,
+    "title": "Bosses stop spawn mobs",
+    "guid": "7634960c-2c5a-4509-b586-c26a35fa5546"
+}
+```
+
+```javascript
+tl.log(tl.mod.packStructureVersion)
+```
+
+**Содержимое лога:** "17"
 
 **[⬆ Оглавление](#Table_of_contents_22)**
 
