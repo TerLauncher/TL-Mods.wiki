@@ -173,6 +173,7 @@ tl.mod.packUuid String
 **Описание:** Возвращает `id` пака с модом - поле `guid` внутри файла `Settings.json`
 
 **Пример:**
+
 `Settings.json`:
 ```json
 {
@@ -200,6 +201,7 @@ tl.mod.packStructureVersion Integer
 **Описание:** Возвращает версию структуры пака с модом - поле `packStructureVersion` внутри файла `Settings.json`
 
 **Пример:**
+
 `Settings.json`:
 ```json
 {
