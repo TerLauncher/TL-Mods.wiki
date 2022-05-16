@@ -6,7 +6,7 @@
 
 1. [Версия 22](#Version_22)
 
-## <a name="Version_22"></a> Версия 22 (тест)
+## <a name="Version_22"></a> Версия 22
 
 ### <a name="Table_of_contents_22"></a> Оглавление
 1. [import.meta.currentDirectory](#import.meta.currentDirectory)
