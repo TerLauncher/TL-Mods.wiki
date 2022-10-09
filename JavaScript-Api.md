@@ -4,9 +4,9 @@
 
 Далее будет приведены наборы функций для каждой версии структуры пака:
 
-1. [Версия 22](#Version_22)
+1. [Версии 22-23](#Version_22)
 
-## <a name="Version_22"></a> Версия 22
+## <a name="Version_22"></a> Версии 22-23
 
 ### <a name="Table_of_contents_22"></a> Оглавление
 1. [import.meta.currentDirectory](#import.meta.currentDirectory)
@@ -119,9 +119,21 @@ tl.log(tl.info.terrariaVersionCode)
 tl.mod.name String
 ```
 
-**Описание:** TBD
+**Описание:** возвращает название пака, взятое из поля `title` файла `Settings.json`
 
-**Пример:** TBD
+**Пример:**
+`Settings.json`:
+```json
+{
+    "title": "Интересный пак"
+}
+```
+
+```javascript
+tl.log(tl.mod.name);
+```
+
+**Содержимое лога:** "Интересный пак"
 
 **[⬆ Оглавление](#Table_of_contents_22)**
 
@@ -145,7 +157,7 @@ tl.mod.path String
 tl.mod.uuid String
 ```
 
-**Описание:** Возвращает `id` мода - поле `id` внутри файла `<mod_dir>.json`
+**Описание:** возвращает `id` мода - поле `id` внутри файла `<mod_dir>.json`
 
 **Пример:** 
 `<mod_dir>.json`:
@@ -170,7 +182,7 @@ tl.log(tl.mod.uuid)
 tl.mod.packUuid String
 ```
 
-**Описание:** Возвращает `id` пака с модом - поле `guid` внутри файла `Settings.json`
+**Описание:** возвращает `id` пака с модом - поле `guid` внутри файла `Settings.json`
 
 **Пример:**
 
@@ -198,7 +210,7 @@ tl.log(tl.mod.packUuid)
 tl.mod.packStructureVersion Integer
 ```
 
-**Описание:** Возвращает версию структуры пака с модом - поле `packStructureVersion` внутри файла `Settings.json`
+**Описание:** возвращает версию структуры пака с модом - поле `packStructureVersion` внутри файла `Settings.json`
 
 **Пример:**
 
@@ -265,9 +277,15 @@ tl.file.read(String filePath) -> String
 tl.item.registerNew(String itemName) -> Integer
 ```
 
-**Описание:** TBD
+**Описание:** добавляет новый предмет с именем `itemName` в игру и возвращает его ID
 
-**Пример:** TBD
+**Пример:**
+```javascript
+let itemId = tl.item.registerNew("Some cool item");
+tl.log(itemId);
+```
+
+**Содержимое лога:** "6000"
 
 **[⬆ Оглавление](#Table_of_contents_22)**
 
@@ -278,9 +296,12 @@ tl.item.registerNew(String itemName) -> Integer
 tl.texture.load(String filePath) -> NativeObject (Xna Texture2D)
 ```
 
-**Описание:** TBD
+**Описание:** загружает из файла картинку формата `.png`, преобразует её в Xna Texture2D и возвращает её
 
-**Пример:** TBD
+**Пример:**
+```javascript
+let myTexture = tl.texture.load("textures/myLovelyTexture.png");
+```
 
 **[⬆ Оглавление](#Table_of_contents_22)**
 
