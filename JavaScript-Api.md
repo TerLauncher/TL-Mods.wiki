@@ -1,35 +1,76 @@
-Как уже наверное стало понятно, моды пишутся на JavaScript. По умолчанию JavaScript не предоставляет ни методов для работы с Terraria, ни методов для работы с модами. Но все эти методы нужны, иначе толку от JavaScript никакого. В связи с этим TL предоставляет API (набор функций), который позволяет работать с игрой и модами.
+Моды пишутся на JavaScript. По умолчанию JavaScript не предоставляет ни методов для работы с Terraria, ни методов для работы с модами. Но все эти методы нужны, иначе толку от JavaScript никакого. В связи с этим TL предоставляет API (набор функций), который позволяет работать с игрой и модами.
 
 Набор доступных функций зависит от версии структуры пака (её можно увидеть и изменить в TL Packer или вручную в поле `packStructureVersion` в `Settings.json` пака). Мы стараемся делать так, чтобы новые версии TL поддерживали работу со всеми версиями структур, чтобы не нужно было переписывать моды после того, как мы изменили часть функций. В идеале, стоит создавать моды под последнюю версию структуры пака на момент создания мода, чтобы получить доступ к наибольшему количеству функций.
 
-Далее будет приведены наборы функций для каждой версии структуры пака:
+**Преобразования типов:**
 
-1. [Версии 22-23](#Version_22)
+В C# есть понятия упаковки и распаковки (boxing и unboxing соответственно). Упаковка происходит, когда экземпляр структуры (или примитива) приводится к типу объекта. Пример: `object number = 3` - примитив `3` упаковывается в объект. В C# упаковка производится автоматически, а для распаковки нужно указать конкретный тип в скобках (Пример: `object boxedNumber = 3; int unboxedNumber = (int) boxedNumber`).
 
-## <a name="Version_22"></a> Версии 22-23
+TL Mod API при работе с объектами C# автоматически выполняет приведение примитивных типов к аналогам в JavaScript для удобства работы с ними. К примеру поле `Terraria.ID.ItemID.SummonerEmblem` имеет тип `short`, поэтому код `new NativeClass('Terraria.ID', 'ItemID').SummonerEmblem` автоматически преобразует возвращённое значение к типу `Number` в JavaScript.
 
-### <a name="Table_of_contents_22"></a> Оглавление
-1. [import.meta.currentDirectory](#import.meta.currentDirectory)
-1. [NativeClass](#NativeClass)
-1. [tl.info.terrariaVersionName](#tl.info.terrariaVersionName)
-1. [tl.info.terrariaVersionCode](#tl.info.terrariaVersionCode)
-1. [tl.mod.name](#tl.mod.name)
-1. [tl.mod.path](#tl.mod.path)
-1. [tl.mod.uuid](#tl.mod.uuid)
-1. [tl.mod.packUuid](#tl.mod.packUuid)
-1. [tl.mod.packStructureVersion](#tl.mod.packStructureVersion)
-1. [tl.translation.add](#tl.translation.add)
-1. [tl.file.exists](#tl.file.exists)
-1. [tl.file.read](#tl.file.read)
-1. [tl.item.registerNew](#tl.item.registerNew)
-1. [tl.texture.load](#tl.texture.load)
-1. [tl.texture.loadAnimation](#tl.texture.loadAnimation)
-1. [tl.cheatMenu.getItemCategories](#tl.cheatMenu.getItemCategories)
-1. [tl.cheatMenu.addItemCategory](#tl.cheatMenu.addItemCategory)
-1. [tl.cheatMenu.addItemToCategory](#tl.cheatMenu.addItemToCategory)
-1. [tl.log](#tl.log)
+Данные приведения в большинстве случаев не вызывают проблем, но иногда всё же вызывают.
 
----
+К ппримеру может потребоваться передать объект в качестве аргумента в функцию при создании и заполнении массива `int`:
+```javascript
+const Array = new NativeClass('System', 'Array');
+const CreateInstance = Array['Array CreateInstance(Type elementType, int length)'];
+const GetValue = Array['object GetValue(long index)'];
+const SetValue = Array['void SetValue(object value, long index)'];
+
+const Type = new NativeClass('System', 'Type');
+const GetType = Type['Type GetType(string typeName)'];
+
+const Int32Type = GetType('System.Int32');
+
+const newArray = CreateInstance(Int32Type, 1);
+SetValue(newArray, 20, 0n) // Выбросит ошибку из-за несоотвествия типов - нужен объект, а передаётся примитив
+SetValue(newArray, NativeObject.wrap(20, 'int'), 0n); // Всё хорошо
+const arrayBoxedValue = GetValue(newArray, 0n); // Тип `arrayBoxedValue` - NativeObject, другими словами, упакованное примитивное значение
+const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `arrayUnboxedValue` - `Number`
+```
+
+В примере выше метод `Array.SetValue` согласно сигнатуре принимает первым аргументом значение типа `object`. Если вместо `NativeObject` передать JavaScript `Number` (`20`), то Mod API не сможет понять, к какому типу примитива это число нужно преобразовать (нужно ли передать `int`, или `short`, или `byte` и т.п.). Поэтому перед передачей значения его нужно упаковать значение с помощью `NativeObject.wrap`.
+
+Метод же `Array.GetValue` согласно сигнатуре возвращает объект, поэтому `arrayBoxedValue` не будет автоматически преобразован в JavaScript `Number`. Для его преобразования и вычислений с помощью стандартных JavaScript операций нужно использовать функцию `NativeObject.unwrap`.
+
+`NativeObject.wrap/unwrap` также используется для преобразования других C# объектов в их аналоги в JavaScript. К примеру, вызов `NativeObject.wrap('hello', 'string')` вернёт упакованный экземпляр типа `string`, а `NativeObject.unwrap(<some string object>)` вернёт JavaScript строку.
+
+Информацию по методам `NativeObject.wrap/unwrap` смотри ниже.
+
+### <a name="Table_of_contents"></a> Оглавление
+1. [import.meta.currentDirectory (v22+)](#import.meta.currentDirectory)
+1. [NativeClass (v22+)](#NativeClass)
+1. [NativeClass.makeGeneric (v22+)](#NativeClass.makeGeneric)
+1. [NativeClass.new (v22+)](#NativeClass.new)
+1. [NativeObject.unwrap (v27+)](#NativeObject.unwrap)
+1. [NativeObject.wrap (v27+)](#NativeObject.wrap)
+1. [tl.info.terrariaVersionName (v22+)](#tl.info.terrariaVersionName)
+1. [tl.info.terrariaVersionCode (v22+)](#tl.info.terrariaVersionCode)
+1. [tl.mod.dataDirectory (v27+)](#tl.mod.dataDirectory)
+1. [tl.mod.name (v22+)](#tl.mod.name)
+1. [tl.mod.path (v22+)](#tl.mod.path)
+1. [tl.mod.uuid (v22+)](#tl.mod.uuid)
+1. [tl.mod.packUuid (v22+)](#tl.mod.packUuid)
+1. [tl.mod.packStructureVersion (v22+)](#tl.mod.packStructureVersion)
+1. [tl.translation.add (v22+)](#tl.translation.add)
+1. [tl.file.delete (v27+)](#tl.file.delete)
+1. [tl.file.exists (v22+)](#tl.file.exists)
+1. [tl.file.read (v22+)](#tl.file.read)
+1. [tl.file.write (v27+)](#tl.file.write)
+1. [tl.item.registerNew (v22+)](#tl.item.registerNew)
+1. [tl.texture.load (v22+)](#tl.texture.load)
+1. [tl.texture.loadAnimation (v22+)](#tl.texture.loadAnimation)
+1. [tl.cheatMenu.getItemCategories (v22+)](#tl.cheatMenu.getItemCategories)
+1. [tl.cheatMenu.addItemCategory (v22+)](#tl.cheatMenu.addItemCategory)
+1. [tl.cheatMenu.addItemToCategory (v22+)](#tl.cheatMenu.addItemToCategory)
+1. [tl.directory.create (v27+)](#tl.directory.create)
+1. [tl.directory.delete (v27+)](#tl.directory.delete)
+1. [tl.directory.exists (v27+)](#tl.directory.exists)
+1. [tl.directory.listDirectories (v27+)](#tl.directory.listDirectories)
+1. [tl.directory.listFiles (v27+)](#tl.directory.listFiles)
+1. [tl.log (v22+)](#tl.log)
+
+--------------------------------------------------------------------------
 
 <a name="import.meta.currentDirectory"></a>
 ```javascript
@@ -37,6 +78,8 @@ import.meta.currentDirectory String
 ```
 
 **Описание:** возвращает путь к папке текущего скрипта.
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -56,22 +99,196 @@ export function callScript() {
 
 **Содержимое лога:** "inner"
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
-<a name="NativeClass"></a>
+<a name="NativeClass.constructor"></a>
 ```javascript
-NativeClass
+new NativeClass(String namespace, String name)
 ```
 
-**Описание:** TBD
+**Описание:** создаёт новый экземпляр класса `NativeClass`. Этот класс позволяет работать с методами из C#
 
-**Пример:** TBD
+**Версия:** 22 и выше
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**Пример:**
 
----
+`main.js`
+```javascript
+const ItemID = new NativeClass('Terraria.ID', 'ItemID');
+tl.log(ItemID.SummonerEmblem);
+```
+
+**Содержимое лога:** `2998`
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="NativeClass.makeGeneric"></a>
+```javascript
+NativeClass.makeGeneric(NativeClass[] types) -> NativeClass
+```
+
+**Описание:** позволяет работать с generic C# классами
+
+**Версия:** 22 и выше
+
+**Пример:**
+
+`main.js`
+```javascript
+const List = new NativeClass('System.Collections.Generic', 'List`1');
+const Int32Type = new NativeClass('System', 'Int32');
+
+const IntList = List.makeGeneric(Int32Type);
+
+const list = IntList.new();
+list['void .ctor()']();
+
+list.Add(5);
+list.Add(10);
+list.Add(15);
+
+const lastItem = list['int get_Item(int index)'](2);
+
+tl.log(lastItem);
+```
+
+**Содержимое лога:** `15`
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="NativeClass.new"></a>
+```javascript
+NativeClass.new() -> NativeObject
+```
+
+**Описание:** позволяет создавать экземпляры объектов
+
+**Важно:** после создания объекта необходимо вызвать один из конструкторов класса на созданном экземпляре. Если этого не сделать, то поля объекта будут неинициализированы, что может привести к неожиданным проблемам при работе с объектом
+
+**Версия:** 22 и выше
+
+**Пример:**
+
+`main.js`
+```javascript
+const Viewport = new NativeClass('Microsoft.Xna.Framework.Graphics', 'Viewport');
+
+const instance = Viewport.new();
+instance['void .ctor(int x, int y, int width, int height)'](1, 2, 3, 4);
+
+tl.log(instance.Y);
+```
+
+**Содержимое лога:** `2`
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="NativeClass.property"></a>
+```javascript
+NativeClass.property или NativeClass["property"]
+```
+
+**Описание:** позволяет работать с методами/свойствами/полями C# класса
+
+**Версия:** 22 и выше
+
+**Пример 1 - статическое поле:**
+
+`main.js`
+```javascript
+const ItemID = new NativeClass('Terraria.ID', 'ItemID');
+tl.log(ItemID.SummonerEmblem);
+tl.log(ItemID["SummonerEmblem"]);
+```
+
+**Содержимое лога:**
+```
+2998
+2998
+```
+
+**Пример 2 - статический метод:**
+
+`main.js`
+```javascript
+const Path = new NativeClass('System.IO', 'Path');
+const method1 = Path.GetExtension; // работает, т.к. у Path есть только один метод с именем GetExtension
+const method2 = Path['string GetExtension(string path)'];
+tl.log(method1('file.txt'));
+tl.log(method2('file.txt'));
+```
+
+**Содержимое лога:**
+```
+.txt
+.txt
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="NativeObject.unwrap"></a>
+```javascript
+static NativeClass.unwrap(NativeObject wrappedValue) -> Any
+```
+
+**Описание:** преобразовывает объекты C# в JavaScript объекты
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`
+```javascript
+const Array = new NativeClass('System', 'Array');
+const GetValue = Array['object GetValue(long index)'];
+
+const someArray = ... // Тип `someArray` - NativeObject c массивом `int` внутри 
+
+const arrayBoxedValue = GetValue(newArray, 0n); // Тип `arrayBoxedValue` - NativeObject
+const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `arrayUnboxedValue` - `Number`
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="NativeObject.wrap"></a>
+```javascript
+static NativeClass.wrap(Any value, String type) -> NativeObject
+type - byte | sbyte | short | ushort | int | uint | long | ulong | float | double | bool | char | string
+```
+
+**Описание:** преобразовывает JavaScript объекты в C# объекты
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`
+```javascript
+const Array = new NativeClass('System', 'Array');
+const SetValue = Array['void SetValue(object value, long index)'];
+
+const someArray = ... // Тип someArray - NativeObject c массивом int внутри 
+
+const valueToSetUnboxed = 20; // Тип valueToSetUnboxed - Number
+const valueToSetBoxed = NativeObject.wrap(valueToSetUnboxed, 'int'); // Тип valueToSetBoxed - NativeObject
+SetValue(someArray, valueToSetBoxed, 0n);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
 
 <a name="tl.info.terrariaVersionName"></a>
 ```javascript
@@ -80,6 +297,8 @@ tl.info.terrariaVersionName String
 
 **Описание:** возвращает строковую версию террарии
 
+**Версия:** 22 и выше
+
 **Пример:**
 
 `main.js`:
@@ -87,11 +306,11 @@ tl.info.terrariaVersionName String
 tl.log(tl.info.terrariaVersionName)
 ```
 
-**Содержимое лога:** "1.4.0.5.2.1"
+**Содержимое лога:** `"1.4.0.5.2.1"`
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.info.terrariaVersionCode"></a>
 ```javascript
@@ -99,6 +318,8 @@ tl.info.terrariaVersionCode Integer
 ```
 
 **Описание:** возвращает целочисленную версию террарии
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -108,11 +329,11 @@ tl.info.terrariaVersionCode Integer
 tl.log(tl.info.terrariaVersionCode)
 ```
 
-**Содержимое лога:** 300543
+**Содержимое лога:** `300543`
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.mod.name"></a>
 ```javascript
@@ -120,6 +341,8 @@ tl.mod.name String
 ```
 
 **Описание:** возвращает название пака, взятое из поля `title` файла `Settings.json`
+
+**Версия:** 22 и выше
 
 **Пример:**
 `Settings.json`:
@@ -133,24 +356,32 @@ tl.mod.name String
 tl.log(tl.mod.name);
 ```
 
-**Содержимое лога:** "Интересный пак"
+**Содержимое лога:** `"Интересный пак"`
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.mod.path"></a>
 ```javascript
 tl.mod.path String
 ```
 
-**Описание:** TBD
+**Описание:** возвращает путь к директории мода на устройстве пользователя. Функции TL, работающие с файлами, считают этот путь корневой директорией, в которой ищется необходимый путь к файлу. К примеру, `tl.file.read("some_file.txt")` прочитает файл из папки `tl.mod.path + '/some_file.txt'`, это происходит неявно
 
-**Пример:** TBD
+**Версия:** 22 и выше
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**Пример:**
+`main.js`
+```javascript
+tl.log(tl.mod.path);
+```
 
----
+**Содержимое лога:** `"/storage/emulated/0/Android/data/com.pixelcurves.terlauncher/tl_files/packs/7634960c-2c5a-4509-b586-c26a35fa5546/Modified/1.mod"`
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
 
 <a name="tl.mod.uuid"></a>
 ```javascript
@@ -158,6 +389,8 @@ tl.mod.uuid String
 ```
 
 **Описание:** возвращает `id` мода - поле `id` внутри файла `<mod_dir>.json`
+
+**Версия:** 22 и выше
 
 **Пример:** 
 `<mod_dir>.json`:
@@ -171,11 +404,11 @@ tl.mod.uuid String
 tl.log(tl.mod.uuid)
 ```
 
-**Содержимое лога:** "ae7d54e7-c8db-4d66-bb50-713c76b76d59"
+**Содержимое лога:** ae7d54e7-c8db-4d66-bb50-713c76b76d59
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.mod.packUuid"></a>
 ```javascript
@@ -183,6 +416,8 @@ tl.mod.packUuid String
 ```
 
 **Описание:** возвращает `id` пака с модом - поле `guid` внутри файла `Settings.json`
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -199,11 +434,11 @@ tl.mod.packUuid String
 tl.log(tl.mod.packUuid)
 ```
 
-**Содержимое лога:** "7634960c-2c5a-4509-b586-c26a35fa5546"
+**Содержимое лога:** 7634960c-2c5a-4509-b586-c26a35fa5546
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.mod.packStructureVersion"></a>
 ```javascript
@@ -211,6 +446,8 @@ tl.mod.packStructureVersion Integer
 ```
 
 **Описание:** возвращает версию структуры пака с модом - поле `packStructureVersion` внутри файла `Settings.json`
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -229,48 +466,137 @@ tl.log(tl.mod.packStructureVersion)
 
 **Содержимое лога:** "17"
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+--------------------------------------------------------------------------
 
----
+<a name="tl.mod.dataDirectory"></a>
+```javascript
+tl.mod.dataDirectory String
+```
+
+**Описание:** возвращает директорию, файлы в которой сохраняются при обновлении пака. Используйте данную папку для хранения данных мода
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`
+```javascript
+tl.log(tl.mod.dataDirectory)
+```
+
+**Содержимое лога:** "data"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
 
 <a name="tl.translation.add"></a>
 ```javascript
 tl.translation.add(String languageCode, String jsonContents)
 ```
 
-**Описание:** TBD
+**Описание:** добавляет перевод для указанного языка
+
+**Версия:** 22 и выше
 
 **Пример:** TBD
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
+
+<a name="tl.file.delete"></a>
+```javascript
+tl.file.delete(String filePath) -> Boolean
+```
+
+**Описание:** удаляет файл по указанному пути и возвращает `true`, если удаление успешно
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.file.write("test.txt", "Hello");
+tl.log(tl.file.delete("test.txt"));
+```
+
+**Содержимое лога:** "true"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+
+--------------------------------------------------------------------------
 
 <a name="tl.file.exists"></a>
 ```javascript
 tl.file.exists(String filePath) -> Boolean
 ```
 
-**Описание:** TBD
+**Описание:** проверяет наличие файла по указанному пути
 
-**Пример:** TBD
+**Версия:** 22 и выше
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**Пример:**
 
----
+`main.js`:
+```javascript
+tl.file.write("test.txt", "Hello");
+tl.log(tl.file.exists("test.txt"));
+```
+
+**Содержимое лога:** "true"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
 
 <a name="tl.file.read"></a>
 ```javascript
 tl.file.read(String filePath) -> String
 ```
 
-**Описание:** TBD
+**Описание:** читает текст из файла в кодировке utf-8 и возвращает в виде строки
 
-**Пример:** TBD
+**Версия:** 27 и выше
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**Пример:**
 
----
+`main.js`:
+```javascript
+tl.file.write("test.txt", "Привет");
+tl.log(tl.file.read("test.txt"));
+```
+
+**Содержимое лога:** "Привет"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.file.write"></a>
+```javascript
+tl.file.write(String filePath, String data)
+```
+
+**Описание:** записывает текст в файл в кодировке utf-8
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.file.write("test.txt", "Привет");
+tl.log(tl.file.read("test.txt"));
+```
+
+**Содержимое лога:** "Привет"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
 
 <a name="tl.item.registerNew"></a>
 ```javascript
@@ -278,6 +604,8 @@ tl.item.registerNew(String itemName) -> Integer
 ```
 
 **Описание:** добавляет новый предмет с именем `itemName` в игру и возвращает его ID
+
+**Версия:** 22 и выше
 
 **Пример:**
 ```javascript
@@ -287,9 +615,9 @@ tl.log(itemId);
 
 **Содержимое лога:** "6000"
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.texture.load"></a>
 ```javascript
@@ -298,14 +626,16 @@ tl.texture.load(String filePath) -> NativeObject (Xna Texture2D)
 
 **Описание:** загружает из файла картинку формата `.png`, преобразует её в Xna Texture2D и возвращает её
 
+**Версия:** 22 и выше
+
 **Пример:**
 ```javascript
 let myTexture = tl.texture.load("textures/myLovelyTexture.png");
 ```
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.texture.loadAnimation"></a>
 ```javascript
@@ -314,11 +644,13 @@ tl.texture.loadAnimation(String filePath, Integer horizontalFramesCount, Integer
 
 **Описание:** TBD
 
+**Версия:** 22 и выше
+
 **Пример:** TBD
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.cheatMenu.getItemCategories"></a>
 ```javascript
@@ -326,6 +658,8 @@ tl.cheatMenu.getItemCategories() -> String[]
 ```
 
 **Описание:** возвращает текущий список категорий предметов в чит меню
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -336,9 +670,9 @@ tl.log(tl.cheatMenu.getItemCategories())
 
 **Содержимое лога:** "all,tile,wall,pick,axe,hammer,armor,melee,summon,magic,ranged,thrown,accessory,wings,shield,mount,expert,potion,fishingPole,questItem,helmet,breastplate,boots,painting,mod,redirected,redirectedAnimated"
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.cheatMenu.addItemCategory"></a>
 ```javascript
@@ -346,6 +680,8 @@ tl.cheatMenu.addItemCategory(String categoryName, String iconPath) -> String
 ```
 
 **Описание:** добавляет в список категорий предметов в чит меню новую категорию и возвращает её имя ("\<mod id>: \<category name>") в списке категорий
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -361,9 +697,9 @@ tl.log(tl.cheatMenu.addItemCategory("static category", "textures/static.webp"));
 00000000-0000-0001-0000-000000000001: static category
 ```
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
 
 <a name="tl.cheatMenu.addItemToCategory"></a>
 ```javascript
@@ -371,6 +707,8 @@ tl.cheatMenu.addItemToCategory(String categoryName, int id) -> Boolean
 ```
 
 **Описание:** добавляет предмет  в заданную категорию предметов в чит меню и возвращает, успешно ли добавление (неуспешно, если категория с заданным именем не найдена)
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -381,9 +719,128 @@ tl.cheatMenu.addItemToCategory(categoryName, 10);
 tl.cheatMenu.addItemToCategory(categoryName, 201);
 ```
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
 
----
+--------------------------------------------------------------------------
+
+<a name="tl.directory.create"></a>
+```javascript
+tl.directory.create(String directoryPath) -> Boolean
+```
+
+**Описание:** создаёт директорию с поддиректориями по указанному пути и возвращает `true`, если создание успешно 
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.directory.create("files/textures");
+tl.log(tl.directory.exists("files/textures"));
+```
+
+**Содержимое лога:** "true"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.directory.delete"></a>
+```javascript
+tl.directory.delete(String directoryPath) -> Boolean
+```
+
+**Описание:** удаляет директорию по указанному пути и возвращает `true`, если удаление успешно
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.directory.create("files/textures");
+tl.log(tl.directory.delete("files/textures"));
+```
+
+**Содержимое лога:** "true"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.directory.exists"></a>
+```javascript
+tl.directory.exists(String directoryPath) -> Boolean
+```
+
+**Описание:** проверяет наличие директории по указанному пути
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.directory.create("files/textures");
+tl.log(tl.directory.exists("files/textures"));
+```
+
+**Содержимое лога:** "true"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.directory.listDirectories"></a>
+```javascript
+tl.directory.listDirectories(String directoryPath) -> String[]
+```
+
+**Описание:** возвращает список директорий по указанному пути
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.directory.create("files/textures/custom");
+tl.directory.create("files/sounds");
+tl.file.write("files/file.txt", "Hello");
+tl.log(tl.directory.listDirectories("files"));
+```
+
+**Содержимое лога:** "files/textures","files/sounds"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.directory.listFiles"></a>
+```javascript
+tl.directory.listFiles(String directoryPath) -> String[]
+```
+
+**Описание:** возвращает список файлов по указанному пути
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.directory.create("files/textures/custom");
+tl.directory.create("files/sounds");
+tl.file.write("files/file.txt", "Hello");
+tl.log(tl.directory.listFiles("files"));
+```
+
+**Содержимое лога:** "files/file.txt"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
 
 <a name="tl.log"></a>
 ```javascript
@@ -391,6 +848,8 @@ tl.log(Object data)
 ```
 
 **Описание:** выводит переданный объект в лог
+
+**Версия:** 22 и выше
 
 **Пример:**
 
@@ -401,4 +860,4 @@ tl.log("Привет мир!")
 
 **Содержимое лога:** "Привет мир!"
 
-**[⬆ Оглавление](#Table_of_contents_22)**
+**[⬆ Оглавление](#Table_of_contents)**
