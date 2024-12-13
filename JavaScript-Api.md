@@ -466,6 +466,8 @@ tl.log(tl.mod.packStructureVersion)
 
 **Содержимое лога:** "17"
 
+**[⬆ Оглавление](#Table_of_contents)**
+
 --------------------------------------------------------------------------
 
 <a name="tl.mod.dataDirectory"></a>
