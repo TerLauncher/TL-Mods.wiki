@@ -39,7 +39,7 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 
 ### <a name="Table_of_contents"></a> Оглавление
 1. [import.meta.currentDirectory (v22+)](#import.meta.currentDirectory)
-1. [NativeClass (v22+)](#NativeClass)
+1. [NativeClass.constructor (v22+)](#NativeClass.constructor)
 1. [NativeClass.makeGeneric (v22+)](#NativeClass.makeGeneric)
 1. [NativeClass.new (v22+)](#NativeClass.new)
 1. [NativeObject.unwrap (v27+)](#NativeObject.unwrap)
