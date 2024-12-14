@@ -10,7 +10,7 @@ TL Mod API при работе с объектами C# автоматическ
 
 Данные приведения в большинстве случаев не вызывают проблем, но иногда всё же вызывают.
 
-К ппримеру может потребоваться передать объект в качестве аргумента в функцию при создании и заполнении массива `int`:
+К примеру, может потребоваться передать объект в качестве аргумента в функцию при создании и заполнении массива `int`:
 ```javascript
 const Array = new NativeClass('System', 'Array');
 const CreateInstance = Array['Array CreateInstance(Type elementType, int length)'];
@@ -29,7 +29,7 @@ const arrayBoxedValue = GetValue(newArray, 0n); // Тип `arrayBoxedValue` - Na
 const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `arrayUnboxedValue` - `Number`
 ```
 
-В примере выше метод `Array.SetValue` согласно сигнатуре принимает первым аргументом значение типа `object`. Если вместо `NativeObject` передать JavaScript `Number` (`20`), то Mod API не сможет понять, к какому типу примитива это число нужно преобразовать (нужно ли передать `int`, или `short`, или `byte` и т.п.). Поэтому перед передачей значения его нужно упаковать значение с помощью `NativeObject.wrap`.
+В примере выше метод `Array.SetValue` согласно сигнатуре принимает первым аргументом значение типа `object`. Если вместо `NativeObject` передать JavaScript `Number` (`20`), то Mod API не сможет понять, к какому типу примитива это число нужно преобразовать (нужно ли передать `int`, или `short`, или `byte` и т.п.). Поэтому перед передачей значения его нужно упаковать с помощью `NativeObject.wrap`.
 
 Метод же `Array.GetValue` согласно сигнатуре возвращает объект, поэтому `arrayBoxedValue` не будет автоматически преобразован в JavaScript `Number`. Для его преобразования и вычислений с помощью стандартных JavaScript операций нужно использовать функцию `NativeObject.unwrap`.
 
