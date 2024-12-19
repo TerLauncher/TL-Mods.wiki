@@ -490,7 +490,7 @@ tl.log(tl.mod.dataDirectory)
 
 **Log content:** "data"
 
-**Example 2 (saving and reading data):**
+**Example 2 (saving and restoring data):**
 
 `main.js`
 ```javascript
@@ -508,7 +508,7 @@ saveData("Hello everyone");
 tl.log(restoreData());
 ```
 
-**Log content:** "data"
+**Log content:** "Hello everyone"
 
 **[⬆ Table of Contents](#Table_of_contents)**
 

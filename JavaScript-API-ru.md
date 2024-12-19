@@ -508,7 +508,7 @@ saveData("Hello everyone");
 tl.log(restoreData());
 ```
 
-**Содержимое лога:** "data"
+**Содержимое лога:** "Hello everyone"
 
 **[⬆ Оглавление](#Table_of_contents)**
 
