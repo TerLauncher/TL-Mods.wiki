@@ -14,6 +14,7 @@
 
 ### English
 * [Basic guide for TL Pro modders](https://github.com/TerLauncher/TL-Mods/wiki/Basic-guide-for-TL-Pro-modders)
+* [JavaScript API](JavaScript-API-en)
 * [Vanilla Ammo IDs](https://github.com/TerLauncher/TL-Mods/wiki/Vanilla-Ammo-IDs)
 * [Vanilla Buff IDs](https://github.com/TerLauncher/TL-Mods/wiki/Vanilla-Buff-IDs)
 * [Vanilla Item IDs](https://github.com/TerLauncher/TL-Mods/wiki/Vanilla-Item-IDs)
