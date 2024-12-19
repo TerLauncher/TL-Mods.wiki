@@ -479,7 +479,7 @@ tl.mod.dataDirectory String
 
 **Версия:** 27 и выше
 
-**Пример:**
+**Пример 1 (вывод пути):**
 
 `main.js`
 ```javascript
@@ -487,6 +487,26 @@ tl.log(tl.mod.dataDirectory)
 ```
 
 **Содержимое лога:** "data"
+
+**Пример 2 (сохранение и чтение данных):**
+
+`main.js`
+```javascript
+function saveData(dataString) {
+    tl.directory.create(tl.mod.dataDirectory);
+    tl.file.write(tl.mod.dataDirectory + "/some_data.json", dataString);
+}
+
+function restoreData() {
+    tl.directory.create(tl.mod.dataDirectory);
+    return tl.file.read(tl.mod.dataDirectory + "/some_data.json");
+}
+
+saveData("Hello everyone");
+tl.log(restoreData());
+```
+
+**Содержимое лога:** "Hello everyone"
 
 **[⬆ Оглавление](#Table_of_contents)**
 
