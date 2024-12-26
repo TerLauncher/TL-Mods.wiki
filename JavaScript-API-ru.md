@@ -61,7 +61,7 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 1. [tl.file.read (v22+)](#tl.file.read)
 1. [tl.file.write (v27+)](#tl.file.write)
 1. [tl.item.registerNew (v22+)](#tl.item.registerNew)
-1. [tl.projectile.registerNew (v22+)](#tl.item.registerNew)
+1. [tl.projectile.registerNew (v22+)](#tl.projectile.registerNew)
 1. [tl.texture.load (v22+)](#tl.texture.load)
 1. [tl.texture.loadAnimation (v22+)](#tl.texture.loadAnimation)
 1. [tl.cheatMenu.getItemCategories (v22+)](#tl.cheatMenu.getItemCategories)
