@@ -41,6 +41,7 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 
 ### <a name="Table_of_contents"></a> Оглавление
 1. [import.meta.currentDirectory (v22+)](#import.meta.currentDirectory)
+1. [NativeArray.cloneResized (v22+)](#NativeArray.cloneResized)
 1. [NativeClass.constructor (v22+)](#NativeClass.constructor)
 1. [NativeClass.makeGeneric (v22+)](#NativeClass.makeGeneric)
 1. [NativeClass.new (v22+)](#NativeClass.new)
@@ -60,6 +61,7 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 1. [tl.file.read (v22+)](#tl.file.read)
 1. [tl.file.write (v27+)](#tl.file.write)
 1. [tl.item.registerNew (v22+)](#tl.item.registerNew)
+1. [tl.projectile.registerNew (v22+)](#tl.item.registerNew)
 1. [tl.texture.load (v22+)](#tl.texture.load)
 1. [tl.texture.loadAnimation (v22+)](#tl.texture.loadAnimation)
 1. [tl.cheatMenu.getItemCategories (v22+)](#tl.cheatMenu.getItemCategories)
@@ -123,6 +125,61 @@ tl.log(ItemID.SummonerEmblem);
 ```
 
 **Содержимое лога:** `2998`
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="NativeArray.cloneResized"></a>
+```javascript
+NativeArray.cloneResized(number newLength) -> NativeArray
+```
+
+**Описание:** создаёт новый массив (экземпляр класса `NativeArray`) размера `newLength` и копирует в него элементы из старого массива
+
+**Версия:** 22 и выше
+
+**Пример:**
+
+`main.js`
+```javascript
+const Main = new NativeClass('Terraria', 'Main');
+
+const initial = Main.itemFrame; // int[]
+tl.log('Before cloning:');
+tl.log('  Initial length = ' + initial.length);
+
+const cloned = initial.cloneResized(initial.length + 1);
+tl.log('After cloning:');
+tl.log('  Initial length = ' + initial.length);
+tl.log('  Cloned length = ' + cloned.length);
+tl.log('  Last cloned value = ' + cloned[cloned.length - 1]);
+
+tl.log('Before updating cloned:');
+tl.log('  Initial[0] = ' + initial[0]);
+tl.log('  Cloned[0] = ' + cloned[0]);
+
+cloned[0] = 1234567;
+tl.log('After updating cloned:');
+tl.log('  Initial[0] = ' + initial[0]);
+tl.log('  Cloned[0] = ' + cloned[0]);
+```
+
+**Содержимое лога:**
+```
+Before cloning:
+  Initial length = 401
+After cloning:
+  Initial length = 401
+  Cloned length = 402
+  Last cloned value = 0
+Before updating cloned
+  Initial[0] = 0
+  Cloned[0] = 0
+After updating cloned:
+  Initial[0] = 0
+  Cloned[0] = 1234567
+```
 
 **[⬆ Оглавление](#Table_of_contents)**
 
@@ -638,6 +695,27 @@ tl.log(itemId);
 ```
 
 **Содержимое лога:** "6000"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.projectile.registerNew"></a>
+```javascript
+tl.projectile.registerNew(String projectileName) -> Int
+```
+
+**Описание:** добавляет новый projectile с именем `projectileName` в игру и возвращает его ID
+
+**Версия:** 22 и выше
+
+**Пример:**
+```javascript
+let projectileId = tl.projectile.registerNew("Some cool projectile");
+tl.log(projectileId);
+```
+
+**Содержимое лога:** "1022"
 
 **[⬆ Оглавление](#Table_of_contents)**
 
