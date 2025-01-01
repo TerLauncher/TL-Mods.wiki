@@ -72,6 +72,9 @@ For information on the `NativeObject.wrap/unwrap` methods, see below.
 1. [tl.directory.exists (v27+)](#tl.directory.exists)
 1. [tl.directory.listDirectories (v27+)](#tl.directory.listDirectories)
 1. [tl.directory.listFiles (v27+)](#tl.directory.listFiles)
+1. [tl.path.getName (v27+)](#tl.path.getName)
+1. [tl.path.getParentPath (v27+)](#tl.path.getParentPath)
+1. [tl.path.join (v27+)](#tl.path.join)
 1. [tl.log (v22+)](#tl.log)
 
 --------------------------------------------------------------------------
@@ -939,6 +942,72 @@ tl.log(tl.directory.listFiles("files"));
 ```
 
 **Log content:** "files/file.txt"
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.path.getName"></a>
+```javascript
+tl.path.getName(String path) -> String
+```
+
+**Описание:** returns the file name from the given path
+
+**Version:** 27 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.path.getName("files/map_data/info.txt"));
+```
+
+**Log content:** "info.txt"
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.path.getParentPath"></a>
+```javascript
+tl.path.getParentPath(String path) -> String
+```
+
+**Описание:** returns the path to the parent directory from the given path
+
+**Version:** 27 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.path.getParentPath("files/map_data/info.txt"));
+```
+
+**Log content:** "files/map_data"
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.path.join"></a>
+```javascript
+tl.path.join(String... paths) -> String
+```
+
+**Описание:** joins the given path segments into a single path
+
+**Version:** 27 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.path.join("files", "map_data", "info.txt"));
+```
+
+**Log content:** "files/map_data/info.txt"
 
 **[⬆ Table of Contents](#Table_of_contents)**
 

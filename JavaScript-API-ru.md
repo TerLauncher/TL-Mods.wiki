@@ -72,6 +72,9 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 1. [tl.directory.exists (v27+)](#tl.directory.exists)
 1. [tl.directory.listDirectories (v27+)](#tl.directory.listDirectories)
 1. [tl.directory.listFiles (v27+)](#tl.directory.listFiles)
+1. [tl.path.getName (v27+)](#tl.path.getName)
+1. [tl.path.getParentPath (v27+)](#tl.path.getParentPath)
+1. [tl.path.join (v27+)](#tl.path.join)
 1. [tl.log (v22+)](#tl.log)
 
 --------------------------------------------------------------------------
@@ -939,6 +942,72 @@ tl.log(tl.directory.listFiles("files"));
 ```
 
 **Содержимое лога:** "files/file.txt"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.path.getName"></a>
+```javascript
+tl.path.getName(String path) -> String
+```
+
+**Описание:** возвращает название файла из переданного пути
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.path.getName("files/map_data/info.txt"));
+```
+
+**Содержимое лога:** "info.txt"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.path.getParentPath"></a>
+```javascript
+tl.path.getParentPath(String path) -> String
+```
+
+**Описание:** возвращает путь к родительской директории из переданного пути
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.path.getParentPath("files/map_data/info.txt"));
+```
+
+**Содержимое лога:** "files/map_data"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.path.join"></a>
+```javascript
+tl.path.join(String... paths) -> String
+```
+
+**Описание:** объединяет переданные сегменты пути в один путь
+
+**Версия:** 27 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.path.join("files", "map_data", "info.txt"));
+```
+
+**Содержимое лога:** "files/map_data/info.txt"
 
 **[⬆ Оглавление](#Table_of_contents)**
 
