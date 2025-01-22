@@ -67,6 +67,12 @@ For information on the `NativeObject.wrap/unwrap` methods, see below.
 1. [tl.cheatMenu.getItemCategories (v22+)](#tl.cheatMenu.getItemCategories)
 1. [tl.cheatMenu.addItemCategory (v22+)](#tl.cheatMenu.addItemCategory)
 1. [tl.cheatMenu.addItemToCategory (v22+)](#tl.cheatMenu.addItemToCategory)
+1. [tl.cheatMenu.getNpcCategories (v28+)](#tl.cheatMenu.getNpcCategories)
+1. [tl.cheatMenu.addNpcCategory (v28+)](#tl.cheatMenu.addNpcCategory)
+1. [tl.cheatMenu.addNpcToCategory (v28+)](#tl.cheatMenu.addNpcToCategory)
+1. [tl.cheatMenu.getBuffCategories (v28+)](#tl.cheatMenu.getBuffCategories)
+1. [tl.cheatMenu.addBuffCategory (v28+)](#tl.cheatMenu.addBuffCategory)
+1. [tl.cheatMenu.addBuffToCategory (v28+)](#tl.cheatMenu.addBuffToCategory)
 1. [tl.directory.create (v27+)](#tl.directory.create)
 1. [tl.directory.delete (v27+)](#tl.directory.delete)
 1. [tl.directory.exists (v27+)](#tl.directory.exists)
@@ -822,6 +828,148 @@ tl.cheatMenu.addItemToCategory(String categoryName, int id) -> Boolean
 let categoryName = tl.cheatMenu.addItemCategory("static category", "textures/static.webp");
 tl.cheatMenu.addItemToCategory(categoryName, 10);
 tl.cheatMenu.addItemToCategory(categoryName, 201);
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.getNpcCategories"></a>
+```javascript
+tl.cheatMenu.getNpcCategories() -> String[]
+```
+
+**Description:** returns the current list of NPC categories in the cheat menu
+
+**Version:** 28 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.getNpcCategories())
+```
+
+**Log content:** "all,enemy,boss,npc,friendly,mod,redirected,redirectedAnimated"
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addNpcCategory"></a>
+```javascript
+tl.cheatMenu.addNpcCategory(String categoryName, String iconPath) -> String
+```
+
+**Description:** adds a new category to the list of NPC categories in the cheat menu and returns its name ("<mod id>: <category name>") in the category list
+
+**Version:** 28 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.addNpcCategory("animated category", "textures/animated.gif"));
+tl.log(tl.cheatMenu.addNpcCategory("static category", "textures/static.webp"));
+```
+
+**Log content:**
+```
+00000000-0000-0001-0000-000000000001: animated category
+00000000-0000-0001-0000-000000000001: static category
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addNpcToCategory"></a>
+```javascript
+tl.cheatMenu.addNpcToCategory(String categoryName, int id) -> Boolean
+```
+
+**Description:** adds a NPC to the specified NPC category in the cheat menu and returns whether the addition was successful (unsuccessful if the category with the specified name is not found)
+
+**Version:** 28 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+let categoryName = tl.cheatMenu.addNpcCategory("static category", "textures/static.webp");
+tl.cheatMenu.addNpcToCategory(categoryName, 10);
+tl.cheatMenu.addNpcToCategory(categoryName, 201);
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.getBuffCategories"></a>
+```javascript
+tl.cheatMenu.getBuffCategories() -> String[]
+```
+
+**Description:** returns the current list of buff categories in the cheat menu
+
+**Version:** 28 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.getBuffCategories())
+```
+
+**Log content:** "all,buff,debuff,weaponBuff,mod"
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addBuffCategory"></a>
+```javascript
+tl.cheatMenu.addBuffCategory(String categoryName, String iconPath) -> String
+```
+
+**Description:** adds a new category to the list of buff categories in the cheat menu and returns its name ("<mod id>: <category name>") in the category list
+
+**Version:** 28 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.addBuffCategory("animated category", "textures/animated.gif"));
+tl.log(tl.cheatMenu.addBuffCategory("static category", "textures/static.webp"));
+```
+
+**Log content:**
+```
+00000000-0000-0001-0000-000000000001: animated category
+00000000-0000-0001-0000-000000000001: static category
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addBuffToCategory"></a>
+```javascript
+tl.cheatMenu.addBuffToCategory(String categoryName, int id) -> Boolean
+```
+
+**Description:** adds an buff to the specified buff category in the cheat menu and returns whether the addition was successful (unsuccessful if the category with the specified name is not found)
+
+**Version:** 28 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+let categoryName = tl.cheatMenu.addBuffCategory("static category", "textures/static.webp");
+tl.cheatMenu.addBuffToCategory(categoryName, 10);
+tl.cheatMenu.addBuffToCategory(categoryName, 201);
 ```
 
 **[⬆ Table of Contents](#Table_of_contents)**

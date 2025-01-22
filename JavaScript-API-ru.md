@@ -67,6 +67,12 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 1. [tl.cheatMenu.getItemCategories (v22+)](#tl.cheatMenu.getItemCategories)
 1. [tl.cheatMenu.addItemCategory (v22+)](#tl.cheatMenu.addItemCategory)
 1. [tl.cheatMenu.addItemToCategory (v22+)](#tl.cheatMenu.addItemToCategory)
+1. [tl.cheatMenu.getNpcCategories (v28+)](#tl.cheatMenu.getNpcCategories)
+1. [tl.cheatMenu.addNpcCategory (v28+)](#tl.cheatMenu.addNpcCategory)
+1. [tl.cheatMenu.addNpcToCategory (v28+)](#tl.cheatMenu.addNpcToCategory)
+1. [tl.cheatMenu.getBuffCategories (v28+)](#tl.cheatMenu.getBuffCategories)
+1. [tl.cheatMenu.addBuffCategory (v28+)](#tl.cheatMenu.addBuffCategory)
+1. [tl.cheatMenu.addBuffToCategory (v28+)](#tl.cheatMenu.addBuffToCategory)
 1. [tl.directory.create (v27+)](#tl.directory.create)
 1. [tl.directory.delete (v27+)](#tl.directory.delete)
 1. [tl.directory.exists (v27+)](#tl.directory.exists)
@@ -784,7 +790,7 @@ tl.log(tl.cheatMenu.getItemCategories())
 tl.cheatMenu.addItemCategory(String categoryName, String iconPath) -> String
 ```
 
-**Описание:** добавляет в список категорий предметов в чит меню новую категорию и возвращает её имя ("\<mod id>: \<category name>") в списке категорий
+**Описание:** добавляет новую категорию в список категорий предметов в чит меню и возвращает её имя ("\<mod id>: \<category name>") в списке категорий
 
 **Версия:** 22 и выше
 
@@ -811,7 +817,7 @@ tl.log(tl.cheatMenu.addItemCategory("static category", "textures/static.webp"));
 tl.cheatMenu.addItemToCategory(String categoryName, int id) -> Boolean
 ```
 
-**Описание:** добавляет предмет  в заданную категорию предметов в чит меню и возвращает, успешно ли добавление (неуспешно, если категория с заданным именем не найдена)
+**Описание:** добавляет предмет в заданную категорию предметов в чит меню и возвращает, успешно ли добавление (неуспешно, если категория с заданным именем не найдена)
 
 **Версия:** 22 и выше
 
@@ -822,6 +828,148 @@ tl.cheatMenu.addItemToCategory(String categoryName, int id) -> Boolean
 let categoryName = tl.cheatMenu.addItemCategory("static category", "textures/static.webp");
 tl.cheatMenu.addItemToCategory(categoryName, 10);
 tl.cheatMenu.addItemToCategory(categoryName, 201);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.getNpcCategories"></a>
+```javascript
+tl.cheatMenu.getNpcCategories() -> String[]
+```
+
+**Описание:** возвращает текущий список категорий НИПов в чит меню
+
+**Версия:** 28 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.getNpcCategories())
+```
+
+**Содержимое лога:** "all,enemy,boss,npc,friendly,mod,redirected,redirectedAnimated"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addNpcCategory"></a>
+```javascript
+tl.cheatMenu.addNpcCategory(String categoryName, String iconPath) -> String
+```
+
+**Описание:** добавляет новую категорию в список категорий НИПов в чит меню и возвращает её имя ("\<mod id>: \<category name>") в списке категорий
+
+**Версия:** 28 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.addNpcCategory("static category", "textures/static.webp"));
+tl.log(tl.cheatMenu.addNpcCategory("animated category", "textures/animated.gif"));
+```
+
+**Содержимое лога:**
+```
+00000000-0000-0001-0000-000000000001: animated category
+00000000-0000-0001-0000-000000000001: static category
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addNpcToCategory"></a>
+```javascript
+tl.cheatMenu.addNpcToCategory(String categoryName, int id) -> Boolean
+```
+
+**Описание:** добавляет НИПа  в заданную категорию НИПов в чит меню и возвращает, успешно ли добавление (неуспешно, если категория с заданным именем не найдена)
+
+**Версия:** 28 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+let categoryName = tl.cheatMenu.addNpcCategory("static category", "textures/static.webp");
+tl.cheatMenu.addNpcToCategory(categoryName, 10);
+tl.cheatMenu.addNpcToCategory(categoryName, 201);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.getBuffCategories"></a>
+```javascript
+tl.cheatMenu.getBuffCategories() -> String[]
+```
+
+**Описание:** возвращает текущий список категорий баффов в чит меню
+
+**Версия:** 28 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.getBuffCategories())
+```
+
+**Содержимое лога:** "all,buff,debuff,weaponBuff,mod"
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addBuffCategory"></a>
+```javascript
+tl.cheatMenu.addBuffCategory(String categoryName, String iconPath) -> String
+```
+
+**Описание:** добавляет новую категорию в список категорий баффов в чит меню и возвращает её имя ("\<mod id>: \<category name>") в списке категорий
+
+**Версия:** 28 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.log(tl.cheatMenu.addBuffCategory("static category", "textures/static.webp"));
+tl.log(tl.cheatMenu.addBuffCategory("animated category", "textures/animated.gif"));
+```
+
+**Содержимое лога:**
+```
+00000000-0000-0001-0000-000000000001: animated category
+00000000-0000-0001-0000-000000000001: static category
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.addBuffToCategory"></a>
+```javascript
+tl.cheatMenu.addBuffToCategory(String categoryName, int id) -> Boolean
+```
+
+**Описание:** добавляет бафф  в заданную категорию бафф в чит меню и возвращает, успешно ли добавление (неуспешно, если категория с заданным именем не найдена)
+
+**Версия:** 28 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+let categoryName = tl.cheatMenu.addBuffCategory("static category", "textures/static.webp");
+tl.cheatMenu.addBuffToCategory(categoryName, 10);
+tl.cheatMenu.addBuffToCategory(categoryName, 201);
 ```
 
 **[⬆ Оглавление](#Table_of_contents)**
