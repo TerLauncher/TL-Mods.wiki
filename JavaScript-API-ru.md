@@ -306,7 +306,7 @@ tl.log(method2('file.txt'));
 
 <a name="NativeObject.unwrap"></a>
 ```javascript
-static NativeClass.unwrap(NativeObject wrappedValue) -> Any
+static NativeObject.unwrap(NativeObject wrappedValue) -> Any
 ```
 
 **Описание:** преобразовывает объекты C# в JavaScript объекты
@@ -332,7 +332,7 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 
 <a name="NativeObject.wrap"></a>
 ```javascript
-static NativeClass.wrap(Any value, String type) -> NativeObject
+static NativeObject.wrap(Any value, String type) -> NativeObject
 type - byte | sbyte | short | ushort | int | uint | long | ulong | float | double | bool | char | string
 ```
 
