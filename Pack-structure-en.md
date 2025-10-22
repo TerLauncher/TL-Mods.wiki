@@ -1,3 +1,5 @@
+# Pack structure
+
 Each pack for TL is a zip archive with the `.tl` extension. The changed extension is needed to make it easier to install packs in the Android app. If you want to modify a pack manually, you can either open the `.tl` file with an archiver, or change the extension from `.tl` to `.zip` and then open it with an archiver. The result will be the same.
 
 Inside the zip archive you can see the following structure:
