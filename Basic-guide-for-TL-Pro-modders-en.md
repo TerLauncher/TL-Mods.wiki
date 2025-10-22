@@ -1,14 +1,21 @@
+# Basic guide for TL Pro modders
+
 ## <a name="Header"></a> Table of contents
 
-1. [Program](#programs)
-2. [Mod structure](#struct)
-3. [Dump](#dump)
-4. [Code](#code)  
-   4.1. [NativeClass](#nativeclass)  
-   4.2. [NativeObject](#nativeobject)  
-   4.3. [NativeMethod](#nativemethod)  
-   4.4. [NativeArray](#nativearray)  
-   4.5. [require](#require)
+- [Basic guide for TL Pro modders](#basic-guide-for-tl-pro-modders)
+	- [ Table of contents](#-table-of-contents)
+	- [ Program choice](#-program-choice)
+		- [Text editor](#text-editor)
+		- [IDE](#ide)
+	- [ Mod structure](#-mod-structure)
+	- [ Dump and Game code](#-dump-and-game-code)
+		- [C# Decompilers](#c-decompilers)
+	- [ Code](#-code)
+		- [NativeClass](#nativeclass)
+		- [NativeObject](#nativeobject)
+		- [NativeMethod](#nativemethod)
+		- [NativeArray](#nativearray)
+		- [require](#require)
 
 ## <a name="Programs"></a> Program choice
 The first you need to do is to choose a program, where you will write your code. There are two variants: text editor or IDE.
