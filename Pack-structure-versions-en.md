@@ -44,7 +44,7 @@ Different pack structure versions are not always compatible with each other. Thi
 
 Below are the changes that need to be made when migrating from an earlier structure version to a newer one.
 
-### 29 -> 30
+### From 29 to 30
 
 In structure version 30, the return value from constructor methods in mods has been changed. Now constructors return nothing - previously they returned the object on which the constructor was called.
 
