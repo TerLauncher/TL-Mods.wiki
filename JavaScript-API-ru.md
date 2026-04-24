@@ -73,6 +73,18 @@ const arrayUnboxedValue = NativeObject.unwrap(arrayBoxedValue); // Тип `array
 1. [tl.cheatMenu.getBuffCategories (v28+)](#tl.cheatMenu.getBuffCategories)
 1. [tl.cheatMenu.addBuffCategory (v28+)](#tl.cheatMenu.addBuffCategory)
 1. [tl.cheatMenu.addBuffToCategory (v28+)](#tl.cheatMenu.addBuffToCategory)
+1. [tl.cheatMenu.modControls.add (v34+)](#tl.cheatMenu.modControls.add)
+1. [tl.cheatMenu.modControls.removeAll (v34+)](#tl.cheatMenu.modControls.removeAll)
+1. [tl.cheatMenu.modControls.button.setTitle (v34+)](#tl.cheatMenu.modControls.button.setTitle)
+1. [tl.cheatMenu.modControls.button.setOnClickListener (v34+)](#tl.cheatMenu.modControls.button.setOnClickListener)
+1. [tl.cheatMenu.modControls.switch.setTitle (v34+)](#tl.cheatMenu.modControls.switch.setTitle)
+1. [tl.cheatMenu.modControls.switch.setValue (v34+)](#tl.cheatMenu.modControls.switch.setValue)
+1. [tl.cheatMenu.modControls.switch.setOnValueChangeListener (v34+)](#tl.cheatMenu.modControls.switch.setOnValueChangeListener)
+1. [tl.cheatMenu.modControls.slider.setTitle (v34+)](#tl.cheatMenu.modControls.slider.setTitle)
+1. [tl.cheatMenu.modControls.slider.setMaximumValue (v34+)](#tl.cheatMenu.modControls.slider.setMaximumValue)
+1. [tl.cheatMenu.modControls.slider.setCurrentValue (v34+)](#tl.cheatMenu.modControls.slider.setCurrentValue)
+1. [tl.cheatMenu.modControls.slider.setValueDescription (v34+)](#tl.cheatMenu.modControls.slider.setValueDescription)
+1. [tl.cheatMenu.modControls.slider.setOnValueChangeListener (v34+)](#tl.cheatMenu.modControls.slider.setOnValueChangeListener)
 1. [tl.directory.create (v27+)](#tl.directory.create)
 1. [tl.directory.delete (v27+)](#tl.directory.delete)
 1. [tl.directory.exists (v27+)](#tl.directory.exists)
@@ -970,6 +982,303 @@ tl.cheatMenu.addBuffToCategory(String categoryName, int id) -> Boolean
 let categoryName = tl.cheatMenu.addBuffCategory("static category", "textures/static.webp");
 tl.cheatMenu.addBuffToCategory(categoryName, 10);
 tl.cheatMenu.addBuffToCategory(categoryName, 201);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.add"></a>
+```javascript
+tl.cheatMenu.modControls.add(String controlType) -> String
+```
+
+**Описание:** добавляет новый элемент интерфейса для текущего мода и возвращает его id. Все элементы интерфейса отображаются в панели мода внутри чит меню. `controlType` должен быть одним из: `"button"`, `"switch"` или `"slider"`
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const buttonId = tl.cheatMenu.modControls.add("button");
+const switchId = tl.cheatMenu.modControls.add("switch");
+const sliderId = tl.cheatMenu.modControls.add("slider");
+
+tl.log(buttonId);
+tl.log(switchId);
+tl.log(sliderId);
+```
+
+**Содержимое лога:**
+```
+42f41ad0-ac28-4c89-9dce-cc816bad10c2
+7438a82e-8f34-496f-828e-6b4126cc22da
+f10ce90c-9ead-4e48-9b95-090b1dcca3d5
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.removeAll"></a>
+```javascript
+tl.cheatMenu.modControls.removeAll()
+```
+
+**Описание:** удаляет все элементы интерфейса чит меню, добавленные текущим модом
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+tl.cheatMenu.modControls.add("button");
+tl.cheatMenu.modControls.add("switch");
+tl.cheatMenu.modControls.removeAll();
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.button.setTitle"></a>
+```javascript
+tl.cheatMenu.modControls.button.setTitle(String controlId, String title)
+```
+
+**Описание:** задаёт заголовок кнопки
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const buttonId = tl.cheatMenu.modControls.add("button");
+tl.cheatMenu.modControls.button.setTitle(buttonId, "Give Zenith");
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.button.setOnClickListener"></a>
+```javascript
+tl.cheatMenu.modControls.button.setOnClickListener(String controlId, (() -> void) callback)
+```
+
+**Описание:** задаёт callback, который вызывается при нажатии на кнопку
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const buttonId = tl.cheatMenu.modControls.add("button");
+tl.cheatMenu.modControls.button.setTitle(buttonId, "Log click");
+tl.cheatMenu.modControls.button.setOnClickListener(buttonId, () => {
+    tl.log("Clicked");
+});
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.switch.setTitle"></a>
+```javascript
+tl.cheatMenu.modControls.switch.setTitle(String controlId, String title)
+```
+
+**Описание:** задаёт заголовок для указанного переключателя
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const switchId = tl.cheatMenu.modControls.add("switch");
+tl.cheatMenu.modControls.switch.setTitle(switchId, "Infinite mana");
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.switch.setValue"></a>
+```javascript
+tl.cheatMenu.modControls.switch.setValue(String controlId, Boolean value)
+```
+
+**Описание:** задаёт текущее значение указанного переключателя
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const switchId = tl.cheatMenu.modControls.add("switch");
+tl.cheatMenu.modControls.switch.setTitle(switchId, "Infinite mana");
+tl.cheatMenu.modControls.switch.setValue(switchId, true);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.switch.setOnValueChangeListener"></a>
+```javascript
+tl.cheatMenu.modControls.switch.setOnValueChangeListener(String controlId, ((Boolean newValue) -> void) callback)
+```
+
+**Описание:** задаёт callback, который вызывается при изменении значения переключателя. Новое значение, переданное в callback, **не** применяется к переключателю автоматически. Для обновления состояния в интерфейсе нужно установить его значение внутри callback
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const switchId = tl.cheatMenu.modControls.add("switch");
+tl.cheatMenu.modControls.switch.setTitle(switchId, "Infinite mana");
+tl.cheatMenu.modControls.switch.setOnValueChangeListener(switchId, (newValue) => {
+    tl.log(newValue);
+    tl.cheatMenu.modControls.switch.setValue(switchId, newValue);
+});
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.slider.setTitle"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setTitle(String controlId, String title)
+```
+
+**Описание:** задаёт заголовок ползунка
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setTitle(sliderId, "Spawn count");
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.slider.setMaximumValue"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setMaximumValue(String controlId, Int maximumValue)
+```
+
+**Описание:** задаёт максимальное значение ползунка. Минимальное значение ползунка всегда равно `0`
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setMaximumValue(sliderId, 100);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.slider.setCurrentValue"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setCurrentValue(String controlId, Int currentValue)
+```
+
+**Описание:** задаёт текущее значение ползунка
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setCurrentValue(sliderId, 25);
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.slider.setValueDescription"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setValueDescription(String controlId, String valueDescription)
+```
+
+**Описание:** задаёт текст, отображаемый для текущего значения ползунка
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setValueDescription(sliderId, "25 items");
+```
+
+**[⬆ Оглавление](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.slider.setOnValueChangeListener"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setOnValueChangeListener(String controlId, ((Int newValue) -> void) callback)
+```
+
+**Описание:** задаёт callback, который вызывается при изменении значения ползунка. Новое значение, переданное в callback, **не** применяется к ползунку автоматически. Для обновления состояния интерфейса нужно установить его значение внутри callback
+
+**Версия:** 34 и выше
+
+**Пример:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setOnValueChangeListener(sliderId, (newValue) => {
+    tl.log(newValue);
+    tl.cheatMenu.modControls.slider.setCurrentValue(sliderId, newValue);
+});
+```
+
+**Пример с 10 в качестве минимального значения:**
+
+`main.js`:
+```javascript
+const minimum = 10;
+const maximum = 100;
+
+const sliderValueToActualValue = (value) => value + minimum;
+const valueDescription = (value) => String(value);
+
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setTitle(sliderId, "Spawn count");
+tl.cheatMenu.modControls.slider.setMaximumValue(sliderId, maximum - minimum);
+tl.cheatMenu.modControls.slider.setValueDescription(sliderId, valueDescription(minimum));
+tl.cheatMenu.modControls.slider.setOnValueChangeListener(sliderId, (newValue) => {
+    tl.log(newValue);
+    tl.cheatMenu.modControls.slider.setCurrentValue(sliderId, newValue);
+    tl.cheatMenu.modControls.slider.setValueDescription(sliderId, valueDescription(sliderValueToActualValue(newValue)));
+});
 ```
 
 **[⬆ Оглавление](#Table_of_contents)**
