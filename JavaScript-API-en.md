@@ -76,13 +76,18 @@ For information on the `NativeObject.wrap/unwrap` methods, see below.
 1. [tl.cheatMenu.modControls.add (v34+)](#tl.cheatMenu.modControls.add)
 1. [tl.cheatMenu.modControls.removeAll (v34+)](#tl.cheatMenu.modControls.removeAll)
 1. [tl.cheatMenu.modControls.button.setTitle (v34+)](#tl.cheatMenu.modControls.button.setTitle)
+1. [tl.cheatMenu.modControls.button.setVisible (v34+)](#tl.cheatMenu.modControls.button.setVisible)
+1. [tl.cheatMenu.modControls.button.setIcon (v34+)](#tl.cheatMenu.modControls.button.setIcon)
 1. [tl.cheatMenu.modControls.button.setOnClickListener (v34+)](#tl.cheatMenu.modControls.button.setOnClickListener)
-1. [tl.cheatMenu.modControls.switch.setTitle (v34+)](#tl.cheatMenu.modControls.switch.setTitle)
-1. [tl.cheatMenu.modControls.switch.setValue (v34+)](#tl.cheatMenu.modControls.switch.setValue)
-1. [tl.cheatMenu.modControls.switch.setOnValueChangeListener (v34+)](#tl.cheatMenu.modControls.switch.setOnValueChangeListener)
+1. [tl.cheatMenu.modControls.toggle.setTitle (v34+)](#tl.cheatMenu.modControls.toggle.setTitle)
+1. [tl.cheatMenu.modControls.toggle.setVisible (v34+)](#tl.cheatMenu.modControls.toggle.setVisible)
+1. [tl.cheatMenu.modControls.toggle.setValue (v34+)](#tl.cheatMenu.modControls.toggle.setValue)
+1. [tl.cheatMenu.modControls.toggle.setOnValueChangeListener (v34+)](#tl.cheatMenu.modControls.toggle.setOnValueChangeListener)
 1. [tl.cheatMenu.modControls.slider.setTitle (v34+)](#tl.cheatMenu.modControls.slider.setTitle)
+1. [tl.cheatMenu.modControls.slider.setVisible (v34+)](#tl.cheatMenu.modControls.slider.setVisible)
+1. [tl.cheatMenu.modControls.slider.setMinimumValue (v34+)](#tl.cheatMenu.modControls.slider.setMinimumValue)
 1. [tl.cheatMenu.modControls.slider.setMaximumValue (v34+)](#tl.cheatMenu.modControls.slider.setMaximumValue)
-1. [tl.cheatMenu.modControls.slider.setCurrentValue (v34+)](#tl.cheatMenu.modControls.slider.setCurrentValue)
+1. [tl.cheatMenu.modControls.slider.setValue (v34+)](#tl.cheatMenu.modControls.slider.setValue)
 1. [tl.cheatMenu.modControls.slider.setValueDescription (v34+)](#tl.cheatMenu.modControls.slider.setValueDescription)
 1. [tl.cheatMenu.modControls.slider.setOnValueChangeListener (v34+)](#tl.cheatMenu.modControls.slider.setOnValueChangeListener)
 1. [tl.directory.create (v27+)](#tl.directory.create)
@@ -993,7 +998,7 @@ tl.cheatMenu.addBuffToCategory(categoryName, 201);
 tl.cheatMenu.modControls.add(String controlType) -> String
 ```
 
-**Description:** adds a new control for the current mod and returns its id. All controls are shown in the mod panel inside the cheat menu. `controlType` must be one of: `"button"`, `"switch"`, or `"slider"`
+**Description:** adds a new control for the current mod and returns its id. All controls are shown in the mod panel inside the cheat menu. `controlType` must be one of: `"button"`, `"toggle"`, or `"slider"`
 
 **Version:** 34 and above
 
@@ -1002,11 +1007,11 @@ tl.cheatMenu.modControls.add(String controlType) -> String
 `main.js`:
 ```javascript
 const buttonId = tl.cheatMenu.modControls.add("button");
-const switchId = tl.cheatMenu.modControls.add("switch");
+const toggleId = tl.cheatMenu.modControls.add("toggle");
 const sliderId = tl.cheatMenu.modControls.add("slider");
 
 tl.log(buttonId);
-tl.log(switchId);
+tl.log(toggleId);
 tl.log(sliderId);
 ```
 
@@ -1035,7 +1040,7 @@ tl.cheatMenu.modControls.removeAll()
 `main.js`:
 ```javascript
 tl.cheatMenu.modControls.add("button");
-tl.cheatMenu.modControls.add("switch");
+tl.cheatMenu.modControls.add("toggle");
 tl.cheatMenu.modControls.removeAll();
 ```
 
@@ -1048,7 +1053,7 @@ tl.cheatMenu.modControls.removeAll();
 tl.cheatMenu.modControls.button.setTitle(String controlId, String title)
 ```
 
-**Description:** sets the button title for the specified control id
+**Description:** sets the button title
 
 **Version:** 34 and above
 
@@ -1058,6 +1063,48 @@ tl.cheatMenu.modControls.button.setTitle(String controlId, String title)
 ```javascript
 const buttonId = tl.cheatMenu.modControls.add("button");
 tl.cheatMenu.modControls.button.setTitle(buttonId, "Give Zenith");
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.button.setVisible"></a>
+```javascript
+tl.cheatMenu.modControls.button.setVisible(String controlId, Boolean visible)
+```
+
+**Description:** sets whether the button is visible
+
+**Version:** 34 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+const buttonId = tl.cheatMenu.modControls.add("button");
+tl.cheatMenu.modControls.button.setVisible(buttonId, false);
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.button.setIcon"></a>
+```javascript
+tl.cheatMenu.modControls.button.setIcon(String controlId, String | undefined filePath)
+```
+
+**Description:** sets the button icon file path. Pass `undefined` to remove the icon
+
+**Version:** 34 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+const buttonId = tl.cheatMenu.modControls.add("button");
+tl.cheatMenu.modControls.button.setIcon(buttonId, "textures/icon.png");
 ```
 
 **[⬆ Table of Contents](#Table_of_contents)**
@@ -1088,12 +1135,12 @@ tl.cheatMenu.modControls.button.setOnClickListener(buttonId, () => {
 
 --------------------------------------------------------------------------
 
-<a name="tl.cheatMenu.modControls.switch.setTitle"></a>
+<a name="tl.cheatMenu.modControls.toggle.setTitle"></a>
 ```javascript
-tl.cheatMenu.modControls.switch.setTitle(String controlId, String title)
+tl.cheatMenu.modControls.toggle.setTitle(String controlId, String title)
 ```
 
-**Description:** sets the title for the specified switch control
+**Description:** sets the toggle title
 
 **Version:** 34 and above
 
@@ -1101,20 +1148,20 @@ tl.cheatMenu.modControls.switch.setTitle(String controlId, String title)
 
 `main.js`:
 ```javascript
-const switchId = tl.cheatMenu.modControls.add("switch");
-tl.cheatMenu.modControls.switch.setTitle(switchId, "Infinite mana");
+const toggleId = tl.cheatMenu.modControls.add("toggle");
+tl.cheatMenu.modControls.toggle.setTitle(toggleId, "Infinite mana");
 ```
 
 **[⬆ Table of Contents](#Table_of_contents)**
 
 --------------------------------------------------------------------------
 
-<a name="tl.cheatMenu.modControls.switch.setValue"></a>
+<a name="tl.cheatMenu.modControls.toggle.setVisible"></a>
 ```javascript
-tl.cheatMenu.modControls.switch.setValue(String controlId, Boolean value)
+tl.cheatMenu.modControls.toggle.setVisible(String controlId, Boolean visible)
 ```
 
-**Description:** sets the current value of the specified switch control
+**Description:** sets whether the toggle is visible
 
 **Version:** 34 and above
 
@@ -1122,21 +1169,20 @@ tl.cheatMenu.modControls.switch.setValue(String controlId, Boolean value)
 
 `main.js`:
 ```javascript
-const switchId = tl.cheatMenu.modControls.add("switch");
-tl.cheatMenu.modControls.switch.setTitle(switchId, "Infinite mana");
-tl.cheatMenu.modControls.switch.setValue(switchId, true);
+const toggleId = tl.cheatMenu.modControls.add("toggle");
+tl.cheatMenu.modControls.toggle.setVisible(toggleId, false);
 ```
 
 **[⬆ Table of Contents](#Table_of_contents)**
 
 --------------------------------------------------------------------------
 
-<a name="tl.cheatMenu.modControls.switch.setOnValueChangeListener"></a>
+<a name="tl.cheatMenu.modControls.toggle.setValue"></a>
 ```javascript
-tl.cheatMenu.modControls.switch.setOnValueChangeListener(String controlId, ((Boolean newValue) -> void) callback)
+tl.cheatMenu.modControls.toggle.setValue(String controlId, Boolean value)
 ```
 
-**Description:** sets the callback that is called when the switch value changes. The new value passed to the callback is **not** automatically applied to the switch. If you want switch to update the checked UI state, you must set its value inside the callback
+**Description:** sets the current toggle value
 
 **Version:** 34 and above
 
@@ -1144,11 +1190,33 @@ tl.cheatMenu.modControls.switch.setOnValueChangeListener(String controlId, ((Boo
 
 `main.js`:
 ```javascript
-const switchId = tl.cheatMenu.modControls.add("switch");
-tl.cheatMenu.modControls.switch.setTitle(switchId, "Infinite mana");
-tl.cheatMenu.modControls.switch.setOnValueChangeListener(switchId, (newValue) => {
+const toggleId = tl.cheatMenu.modControls.add("toggle");
+tl.cheatMenu.modControls.toggle.setTitle(toggleId, "Infinite mana");
+tl.cheatMenu.modControls.toggle.setValue(toggleId, true);
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.toggle.setOnValueChangeListener"></a>
+```javascript
+tl.cheatMenu.modControls.toggle.setOnValueChangeListener(String controlId, ((Boolean newValue) -> void) callback)
+```
+
+**Description:** sets the callback that is called when the toggle value changes. The new value passed to the callback is **not** automatically applied to the toggle. If you want the toggle to update the checked UI state, you must set its value inside the callback
+
+**Version:** 34 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+const toggleId = tl.cheatMenu.modControls.add("toggle");
+tl.cheatMenu.modControls.toggle.setTitle(toggleId, "Infinite mana");
+tl.cheatMenu.modControls.toggle.setOnValueChangeListener(toggleId, (newValue) => {
     tl.log(newValue);
-    tl.cheatMenu.modControls.switch.setValue(switchId, newValue);
+    tl.cheatMenu.modControls.toggle.setValue(toggleId, newValue);
 });
 ```
 
@@ -1177,12 +1245,54 @@ tl.cheatMenu.modControls.slider.setTitle(sliderId, "Spawn count");
 
 --------------------------------------------------------------------------
 
+<a name="tl.cheatMenu.modControls.slider.setVisible"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setVisible(String controlId, Boolean visible)
+```
+
+**Description:** sets whether the slider is visible
+
+**Version:** 34 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setVisible(sliderId, false);
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
+<a name="tl.cheatMenu.modControls.slider.setMinimumValue"></a>
+```javascript
+tl.cheatMenu.modControls.slider.setMinimumValue(String controlId, Int minimumValue)
+```
+
+**Description:** sets the minimum slider value
+
+**Version:** 34 and above
+
+**Example:**
+
+`main.js`:
+```javascript
+const sliderId = tl.cheatMenu.modControls.add("slider");
+tl.cheatMenu.modControls.slider.setMinimumValue(sliderId, 10);
+```
+
+**[⬆ Table of Contents](#Table_of_contents)**
+
+--------------------------------------------------------------------------
+
 <a name="tl.cheatMenu.modControls.slider.setMaximumValue"></a>
 ```javascript
 tl.cheatMenu.modControls.slider.setMaximumValue(String controlId, Int maximumValue)
 ```
 
-**Description:** sets the maximum slider value for the specified control. The minimum slider value is always `0`
+**Description:** sets the maximum slider value
 
 **Version:** 34 and above
 
@@ -1198,12 +1308,12 @@ tl.cheatMenu.modControls.slider.setMaximumValue(sliderId, 100);
 
 --------------------------------------------------------------------------
 
-<a name="tl.cheatMenu.modControls.slider.setCurrentValue"></a>
+<a name="tl.cheatMenu.modControls.slider.setValue"></a>
 ```javascript
-tl.cheatMenu.modControls.slider.setCurrentValue(String controlId, Int currentValue)
+tl.cheatMenu.modControls.slider.setValue(String controlId, Int value)
 ```
 
-**Description:** sets the current slider value for the specified control
+**Description:** sets the current slider value
 
 **Version:** 34 and above
 
@@ -1212,7 +1322,7 @@ tl.cheatMenu.modControls.slider.setCurrentValue(String controlId, Int currentVal
 `main.js`:
 ```javascript
 const sliderId = tl.cheatMenu.modControls.add("slider");
-tl.cheatMenu.modControls.slider.setCurrentValue(sliderId, 25);
+tl.cheatMenu.modControls.slider.setValue(sliderId, 25);
 ```
 
 **[⬆ Table of Contents](#Table_of_contents)**
@@ -1256,28 +1366,25 @@ tl.cheatMenu.modControls.slider.setOnValueChangeListener(String controlId, ((Int
 const sliderId = tl.cheatMenu.modControls.add("slider");
 tl.cheatMenu.modControls.slider.setOnValueChangeListener(sliderId, (newValue) => {
     tl.log(newValue);
-    tl.cheatMenu.modControls.slider.setCurrentValue(sliderId, newValue);
+    tl.cheatMenu.modControls.slider.setValue(sliderId, newValue);
 });
 ```
 
-**Example with 10 as a minimum value:**
+**Full example:**
 
 `main.js`:
 ```javascript
-const minimum = 10;
-const maximum = 100;
-
-const sliderValueToActualValue = (value) => value + minimum;
 const valueDescription = (value) => String(value);
 
 const sliderId = tl.cheatMenu.modControls.add("slider");
 tl.cheatMenu.modControls.slider.setTitle(sliderId, "Spawn count");
-tl.cheatMenu.modControls.slider.setMaximumValue(sliderId, maximum - minimum);
-tl.cheatMenu.modControls.slider.setValueDescription(sliderId, valueDescription(minimum));
+tl.cheatMenu.modControls.slider.setMinimumValue(sliderId, 10);
+tl.cheatMenu.modControls.slider.setMaximumValue(sliderId, 100);
+tl.cheatMenu.modControls.slider.setValueDescription(sliderId, valueDescription(10));
 tl.cheatMenu.modControls.slider.setOnValueChangeListener(sliderId, (newValue) => {
     tl.log(newValue);
-    tl.cheatMenu.modControls.slider.setCurrentValue(sliderId, newValue);
-    tl.cheatMenu.modControls.slider.setValueDescription(sliderId, valueDescription(sliderValueToActualValue(newValue)));
+    tl.cheatMenu.modControls.slider.setValue(sliderId, newValue);
+    tl.cheatMenu.modControls.slider.setValueDescription(sliderId, valueDescription(newValue));
 });
 ```
 
